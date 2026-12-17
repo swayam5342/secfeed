@@ -1,5 +1,5 @@
 import type { Env, Feed } from "./types";
-import { CRON_REBUILD, JOBS, type JobName } from "./config";
+import { CRON_INTERVAL_MIN, CRON_REBUILD, JOBS, type JobName } from "./config";
 import { KEYS, jobForTime, rebuild, runJob } from "./jobs";
 import { sortNewest } from "./build";
 
@@ -128,7 +128,9 @@ export default {
   },
 
   async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext) {
-    if (controller.cron === CRON_REBUILD) {
+    // The minute check also catches rebuild ticks if the cron string ever differs in format.
+    const minute = new Date(controller.scheduledTime).getUTCMinutes();
+    if (controller.cron === CRON_REBUILD || minute % CRON_INTERVAL_MIN === 10) {
       ctx.waitUntil(rebuild(env));
       return;
     }

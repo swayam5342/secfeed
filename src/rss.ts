@@ -67,7 +67,15 @@ export function truncate(s: string, max: number): string {
   return (sp > max * 0.6 ? cut.slice(0, sp) : cut).trimEnd() + "…";
 }
 
-const CVE_RE = /CVE-\d{4}-\d{4,7}/gi;
+/** Drop WordPress "The post X appeared first on Y." footers and trailing "read more" stubs. */
+export function stripFooter(s: string): string {
+  return s
+    .replace(/\s*The post .{1,300}? appeared first on .{1,120}?\.?\s*$/i, "")
+    .replace(/\s*(?:\[(?:…|\.\.\.)\]|(?:Continue reading|Read more)\s*(?:…|\.\.\.))\s*$/i, "")
+    .trim();
+}
+
+const CVE_RE =/CVE-\d{4}-\d{4,7}/gi;
 export function extractCves(text: string): string[] {
   const out = new Set<string>();
   for (const m of text.matchAll(CVE_RE)) out.add(m[0].toUpperCase());
@@ -94,7 +102,7 @@ export function parseFeed(xml: string, maxItems: number, summaryMax: number): It
 
     const rawSummary = child(block, ["description", "summary", "content:encoded", "content"]);
     // Only the start is shown, so don't strip HTML from a whole article body.
-    const summary = rawSummary ? toText(rawSummary.slice(0, summaryMax * 12)) : "";
+    const summary = rawSummary ? stripFooter(toText(rawSummary.slice(0, summaryMax * 12))) : "";
     const published = toIso(child(block, ["pubDate", "published", "dc:date", "updated"]));
 
     items.push({

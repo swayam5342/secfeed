@@ -10,7 +10,7 @@ import type { FeedSource } from "./types";
 export const FEED_BATCHES: FeedSource[][] = [
   [
     { id: "thn", name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews", category: "news" },
-    { id: "bleeping", name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", category: "news" },
+    // BleepingComputer removed: its feed answers HTTP 403 to requests from Cloudflare Workers.
     { id: "krebs", name: "Krebs on Security", url: "https://krebsonsecurity.com/feed/", category: "news" },
     { id: "securityweek", name: "SecurityWeek", url: "https://www.securityweek.com/feed/", category: "news" },
   ],
@@ -21,7 +21,7 @@ export const FEED_BATCHES: FeedSource[][] = [
     { id: "sans-isc", name: "SANS ISC", url: "https://isc.sans.edu/rssfeed.xml", category: "news" },
   ],
   [
-    { id: "msrc", name: "Microsoft MSRC", url: "https://msrc.microsoft.com/blog/feed", category: "vendor" },
+    { id: "msrc", name: "Microsoft MSRC", url: "https://api.msrc.microsoft.com/update-guide/rss", category: "vendor" },
     { id: "talos", name: "Cisco Talos", url: "https://blog.talosintelligence.com/rss/", category: "vendor" },
     { id: "unit42", name: "Unit 42", url: "https://unit42.paloaltonetworks.com/feed/", category: "vendor" },
     { id: "p0", name: "Google Project Zero", url: "https://googleprojectzero.blogspot.com/feeds/posts/default", category: "vendor" },

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseFeed, extractCves, toText } from "../src/rss.ts";
+import { parseFeed, extractCves, toText, stripFooter } from "../src/rss.ts";
 
 const RSS = `<?xml version="1.0"?><rss version="2.0"><channel><title>Site</title><link>https://x.test/</link>
 <item><title><![CDATA[Ivanti patches exploited flaw (CVE-2026-1234)]]></title>
@@ -43,6 +43,17 @@ test("respects maxItems and truncates summaries", () => {
   assert.equal(items.length, 5);
   assert.ok(items[0].summary!.length <= 51);
   assert.ok(items[0].summary!.endsWith("…"));
+});
+
+test("strips WordPress footers and read-more stubs", () => {
+  assert.equal(stripFooter("Patch now. The post Ivanti Fixes Bug appeared first on SecurityWeek ."), "Patch now.");
+  assert.equal(stripFooter("Attackers abuse it […] The post A appeared first on Unit 42."), "Attackers abuse it");
+  assert.equal(stripFooter("Body text [...]"), "Body text");
+  assert.equal(stripFooter("Body text Continue reading…"), "Body text");
+  assert.equal(stripFooter("Body text Read more..."), "Body text");
+  assert.equal(stripFooter("Read more about this bug."), "Read more about this bug.");
+  const xml = `<rss><channel><item><title>T</title><link>https://x.test/a</link><description>&lt;p&gt;Summary [&amp;#8230;]&lt;/p&gt;&lt;p&gt;The post T appeared first on SecurityWeek.&lt;/p&gt;</description></item></channel></rss>`;
+  assert.equal(parseFeed(xml, 20, 280)[0].summary, "Summary");
 });
 
 test("helpers", () => {
