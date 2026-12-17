@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+NVD_API_KEY=
+ADMIN_TOKEN=change-me

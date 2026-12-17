@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "secfeed",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+
+  // The static site. Files here are served directly (free, no Worker run);
+  // other paths (/api/*, /rss.xml) go to the Worker.
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+
+  // 1st cron: one fetch job per tick, rotating through 6 jobs => every source
+  //           is refreshed every 2 h.
+  // 2nd cron: rebuild the published feed 10 min after each fetch.
+  // Both must match CRON_JOBS / CRON_REBUILD in src/config.ts. Times are UTC.
+  // The free plan allows 5 cron triggers per account; this uses 2.
+  "triggers": { "crons": ["0,20,40 * * * *", "10,30,50 * * * *"] },
+
+  // Left without an id: `wrangler deploy` creates the namespace for you.
+  "kv_namespaces": [{ "binding": "KV" }],
+
+  "vars": {
+    "SITE_URL": "https://secfeed.swayam.li"
+  },
+
+  "observability": { "enabled": true }
+
+}

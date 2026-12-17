@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security News Feed — RSS, vendor notes, and the CVEs that matter</title>
+  <meta name="description" content="Security news, vendor notes, and the CVEs that matter." />
+  <link rel="alternate" type="application/rss+xml" title="Security News Feed" href="/rss.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="ears">
+        <p class="ear">RSS, vendor notes,<br />and the CVEs that matter</p>
+        <p class="ear right"><a href="/rss.xml">RSS</a> · <a href="/api/feed.json">JSON</a><br /><span id="edition">Refreshed every 2 hours</span></p>
+      </div>
+      <h1 class="nameplate"><a href="/">Security News Feed</a></h1>
+      <div class="dateline">
+        <span id="date"></span>
+        <span id="updated">Loading…</span>
+        <span id="counts"></span>
+      </div>
+    </header>
+
+    <p class="bulletin" id="bulletin" hidden></p>
+
+    <nav class="sections" aria-label="Sections">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab" data-tab="news" aria-selected="true">Front Page</button>
+        <button role="tab" class="tab" data-tab="vendor" aria-selected="false">Vendor &amp; Advisories</button>
+      </div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search headlines, CVE IDs…" aria-label="Search stories" />
+        <select id="source" aria-label="Source"><option value="">All sources</option></select>
+        <label class="toggle"><input id="has-cve" type="checkbox" /> With CVEs only</label>
+      </div>
+    </nav>
+
+    <div class="layout">
+      <main>
+        <article id="lead" class="lead" hidden></article>
+        <ol id="stories" class="columns"></ol>
+        <p id="empty" class="empty" hidden>No stories match your search.</p>
+      </main>
+
+      <aside class="rail" aria-labelledby="cves-h">
+        <h2 id="cves-h" class="rail-head">The Vulnerability Report</h2>
+        <p class="rail-note">Ranked by active exploitation (CISA KEV), likelihood of exploitation (EPSS), severity, watchlist and coverage.</p>
+        <ol id="cves" class="cves"></ol>
+      </aside>
+    </div>
+
+    <footer class="colophon">
+      <h2>Wire services</h2>
+      <ul id="sources" class="wires"></ul>
+      <p>Headlines and short excerpts only; every story links to its publisher. <a href="/api/health">Service status</a></p>
+    </footer>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
