@@ -4,11 +4,14 @@
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-17",
 	"workers_dev": true,
+	"preview_urls": false,
 	// The static site. Files here are served directly (free, no Worker run);
 	// other paths (/api/*, /rss.xml) go to the Worker.
 	"assets": {
 		"directory": "./public",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// Unknown paths get public/404.html with a 404 status.
+		"not_found_handling": "404-page"
 	},
 	// 1st cron: one fetch job per tick, rotating through 6 jobs => every source
 	//           is refreshed every 2 h.
@@ -21,7 +24,6 @@
 			"10,30,50 * * * *"
 		]
 	},
-	// Left without an id: `wrangler deploy` creates the namespace for you.
 	"kv_namespaces": [
 		{
 			"binding": "KV",

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/run
+
+Sitemap: https://secfeed.swayam.li/sitemap.xml

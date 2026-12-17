@@ -1,0 +1,15 @@
+# Security News Feed
+
+> Security news, vendor research and the CVEs that matter, refreshed every 2 hours. Headlines, short excerpts and links only; every story links to its publisher. CVEs are ranked by CISA KEV status, EPSS, CVSS, a product watchlist and news coverage.
+
+The data is public JSON with CORS enabled, so read it directly instead of scraping the page.
+
+## Data
+
+- [Feed JSON](https://secfeed.swayam.li/api/feed.json): the built feed. `cves` (ranked, with `score`, `reasons`, `kev`, `epss`, `cvss`), `news` and `vendor` stories (`title`, `url`, `source`, `published`, `summary`, `cves`, `alsoCoveredBy`), `sources` and `generatedAt`. Edge-cached for 5 minutes.
+- [RSS](https://secfeed.swayam.li/rss.xml): the top 10 CVEs and the 50 newest stories as RSS 2.0.
+- [Health](https://secfeed.swayam.li/api/health): last run time of each job and any failing sources.
+
+## Source
+
+- [GitHub repository](https://github.com/swayam5342/secfeed): a Cloudflare Worker in TypeScript; the README explains the scoring and the job schedule.
